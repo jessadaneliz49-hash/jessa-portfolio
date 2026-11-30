@@ -96,50 +96,57 @@ nav {
   cursor: pointer;
 }
 
-/* HERO */
+
+/* HERO - LUXURY EDITORIAL DESIGN */
 
 .hero {
   min-height: 100vh;
-  padding: 140px 10% 90px;
+  padding: 145px 8% 90px;
   display: flex;
   align-items: center;
   position: relative;
   overflow: hidden;
+  background:
+    radial-gradient(ellipse at 85% 45%, rgba(233,220,201,.55), transparent 42%),
+    var(--cream);
 }
 
 .hero::before {
   content: "";
   position: absolute;
-  width: 430px;
-  height: 430px;
-  border-radius: 50%;
-  background: #e9dcc9;
-  right: -100px;
-  top: 20%;
+  width: 560px;
+  height: 650px;
+  right: -150px;
+  top: 5%;
+  background: #eadbc8;
+  border-radius: 48% 0 0 52%;
   opacity: .55;
-  animation: float 7s infinite ease-in-out;
+  transform: rotate(-8deg);
+  animation: float 7s ease-in-out infinite;
 }
 
 .hero::after {
   content: "";
   position: absolute;
-  width: 360px;
-  height: 520px;
-  right: 5%;
-  top: 15%;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  transform: rotate(25deg);
-  opacity: .4;
+  width: 470px;
+  height: 590px;
+  right: 3%;
+  top: 13%;
+  border: 1.5px solid var(--gold);
+  border-radius: 48% 48% 10% 10% / 35% 35% 10% 10%;
+  transform: rotate(8deg);
+  opacity: .65;
   pointer-events: none;
 }
 
 .hero-inner {
   width: 100%;
+  max-width: 1400px;
+  margin: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 55px;
+  gap: 65px;
   position: relative;
   z-index: 2;
 }
@@ -148,21 +155,23 @@ nav {
   flex: 1;
   max-width: 650px;
   animation: fadeUp 1s ease;
+  position: relative;
+  z-index: 3;
 }
 
 .eyebrow {
-  color: var(--gold);
+  color: #826442;
   font-size: 12px;
-  letter-spacing: 4px;
+  letter-spacing: 3px;
   text-transform: uppercase;
-  margin-bottom: 25px;
+  margin-bottom: 28px;
 }
 
 .hero h1 {
   font-family: 'Playfair Display', serif;
   color: var(--brown);
-  font-size: clamp(48px, 7vw, 86px);
-  line-height: 1.1;
+  font-size: clamp(48px, 6vw, 82px);
+  line-height: 1.08;
   font-weight: 400;
   margin-bottom: 25px;
 }
@@ -174,39 +183,52 @@ nav {
 
 .hero-content p {
   line-height: 1.9;
-  max-width: 550px;
+  max-width: 520px;
   margin-bottom: 32px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .hero-photo-wrap {
-  flex: 0 0 340px;
-  width: 340px;
-  height: 420px;
-  padding: 8px;
-  border: 2px solid var(--gold);
-  border-radius: 180px 180px 35px 35px;
-  background: linear-gradient(145deg, #e9dcc9, #b58b55);
-  box-shadow: 0 20px 55px rgba(56,41,31,.18);
+  flex: 0 0 420px;
+  width: 420px;
+  height: 560px;
+  padding: 9px;
+  position: relative;
+  z-index: 2;
+  border: 1.5px solid var(--gold);
+  border-radius: 48% 48% 18px 18px / 35% 35% 18px 18px;
+  background: linear-gradient(145deg, #f5e9d8, #d7bd9a);
+  box-shadow: 0 25px 65px rgba(56,41,31,.16);
   animation: fadeUp 1.2s ease, portraitFloat 6s ease-in-out infinite;
+}
+
+.hero-photo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -13px;
+  border: 1px solid rgba(181,139,85,.65);
+  border-radius: 48% 48% 22px 22px / 35% 35% 22px 22px;
+  transform: rotate(4deg);
+  z-index: -1;
 }
 
 .hero-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%;
-  border-radius: 175px 175px 28px 28px;
+  object-position: center 22%;
+  border-radius: 48% 48% 12px 12px / 35% 35% 12px 12px;
   display: block;
 }
 
 .btn {
   display: inline-block;
-  padding: 15px 27px;
+  padding: 16px 29px;
   border: 1px solid var(--brown);
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  border-radius: 35px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: none;
   margin: 5px 10px 5px 0;
   transition: .3s;
 }
@@ -222,6 +244,8 @@ nav {
   color: white;
   transform: translateY(-4px);
 }
+
+
 
 /* GENERAL SECTIONS */
 
@@ -697,13 +721,13 @@ footer span {
   }
 
   .hero-inner {
-    gap: 35px;
+    gap: 30px;
   }
 
   .hero-photo-wrap {
-    flex-basis: 290px;
-    width: 290px;
-    height: 370px;
+    flex: 0 0 320px;
+    width: 320px;
+    height: 440px;
   }
 
   .about-grid {
@@ -762,20 +786,20 @@ footer span {
     max-width: 100%;
   }
 
-  .hero h1 {
-    font-size: clamp(42px,12vw,60px);
-  }
+.hero h1 {
+  font-size: clamp(42px, 11vw, 58px);
+}
 
-  .hero-content p {
-    margin-left: auto;
-    margin-right: auto;
-  }
+.hero-content p {
+  margin-left: auto;
+  margin-right: auto;
+}
 
-  .hero-photo-wrap {
-    flex-basis: auto;
-    width: 250px;
-    height: 320px;
-  }
+.hero-photo-wrap {
+  flex: none;
+  width: min(78vw, 310px);
+  height: min(105vw, 410px);
+}
 
   .hero::after {
     right: -90px;
