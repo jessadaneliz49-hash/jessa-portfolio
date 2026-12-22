@@ -321,40 +321,110 @@ section {padding:100px 9%}
   line-height:1.8;
 }
 
-/* SKILLS */
 
-.skill-grid {
+
+/* SKILLS - LUXURY HANDBAG */
+
+.skills {
+  background:var(--cream);
+  overflow:hidden;
+}
+
+.bag-stage {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px 0 35px;
+}
+
+.bag-button {
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  width:min(78vw,390px);
+  padding:0;
+  animation:bagFloat 3.5s ease-in-out infinite;
+  filter:drop-shadow(0 22px 20px #38291f25);
+  transition:transform .4s ease,filter .4s ease;
+}
+
+.bag-button:hover {
+  transform:scale(1.06);
+  filter:drop-shadow(0 28px 25px #38291f35);
+}
+
+.bag-button img {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+
+.bag-hint {
+  margin-top:15px;
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  text-align:center;
+  animation:hintPulse 2s ease-in-out infinite;
+}
+
+@keyframes bagFloat {
+  0%,100% {transform:translateY(0) rotate(-1deg)}
+  50% {transform:translateY(-15px) rotate(1deg)}
+}
+
+@keyframes hintPulse {
+  0%,100% {opacity:.65}
+  50% {opacity:1}
+}
+
+.skill-panel {
+  max-width:1000px;
+  margin:20px auto 0;
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:20px;
+  gap:16px;
+  opacity:0;
+  visibility:hidden;
+  max-height:0;
+  overflow:hidden;
+  transform:translateY(25px);
+  transition:opacity .6s ease,transform .6s ease,max-height .8s ease,visibility .6s;
+}
+
+.skill-panel.open {
+  opacity:1;
+  visibility:visible;
+  max-height:1500px;
+  transform:translateY(0);
 }
 
 .skill {
-  padding:30px 18px;
+  padding:25px 18px;
   text-align:center;
   background:var(--white);
   border:1px solid #eee4d6;
   border-radius:12px;
-  transition:.4s;
+  box-shadow:0 8px 22px #38291f0b;
+  transition:.35s;
+  animation:skillPop .55s both;
 }
 
 .skill:hover {
-  transform:translateY(-9px);
+  transform:translateY(-8px);
   border-color:var(--gold);
-  box-shadow:0 15px 35px #38291f15;
+  box-shadow:0 15px 35px #38291f18;
 }
 
 .skill-logo {
-  width:62px;
-  height:62px;
+  width:55px;
+  height:55px;
   object-fit:contain;
   display:block;
-  margin:0 auto 18px;
-  transition:.4s;
-}
-
-.skill:hover .skill-logo {
-  transform:scale(1.12);
+  margin:0 auto 15px;
 }
 
 .skill-category {
@@ -377,7 +447,12 @@ section {padding:100px 9%}
   line-height:1.8;
 }
 
-/* PROJECTS */
+@keyframes skillPop {
+  from {opacity:0;transform:translateY(20px) scale(.96)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* PROJECTS - PROPER WEBSITE PREVIEWS */
 
 .projects {
   background:#f3ede3;
@@ -385,40 +460,53 @@ section {padding:100px 9%}
 
 .project-grid {
   display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:25px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:28px;
+  align-items:stretch;
 }
 
 .project-card {
+  min-width:0;
   background:var(--white);
   overflow:hidden;
   border:1px solid #e8ddce;
+  border-radius:10px;
   transition:.4s;
 }
 
 .project-card:hover {
-  transform:translateY(-8px);
+  transform:translateY(-7px);
   box-shadow:0 18px 40px #38291f18;
 }
 
 .cover {
-  height:270px;
+  width:100%;
+  aspect-ratio:16 / 10;
+  height:auto;
+  padding:12px;
   overflow:hidden;
-  background:var(--beige);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#e9dfd1;
 }
 
 .cover img {
+  display:block;
   width:100%;
   height:100%;
-  object-fit:cover;
-  transition:.5s;
+  object-fit:contain;
+  object-position:center;
+  transition:transform .5s ease;
 }
 
 .project-card:hover .cover img {
-  transform:scale(1.05);
+  transform:scale(1.025);
 }
 
-.project-info {padding:25px}
+.project-info {
+  padding:25px;
+}
 
 .project-info small {
   color:var(--gold);
@@ -458,6 +546,41 @@ section {padding:100px 9%}
   font-weight:bold;
   letter-spacing:1px;
 }
+
+/* MOBILE ADJUSTMENTS */
+
+@media(max-width:650px) {
+  .skill-panel {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+
+  .bag-button {
+    width:min(85vw,330px);
+  }
+
+  .project-grid {
+    grid-template-columns:1fr;
+    gap:22px;
+  }
+
+  .cover {
+    aspect-ratio:16 / 10;
+    padding:10px;
+  }
+
+  .project-info {
+    padding:20px;
+  }
+}
+
+@media(max-width:380px) {
+  .skill-panel {
+    grid-template-columns:1fr;
+  }
+}
+
+
 
 /* SOCIAL MEDIA */
 
@@ -799,68 +922,83 @@ footer span {color:var(--gold)}
   <div class="heading reveal">
     <small>What I Work With</small>
     <h2>My Skills</h2>
-    <p>Technologies and creative tools I use to build websites and digital content.</p>
+    <p>Tap the handbag to discover the tools and technologies I use.</p>
   </div>
 
-  <div class="skill-grid">
+  <div class="bag-stage reveal">
+    <button class="bag-button"
+      type="button"
+      onclick="toggleSkills()"
+      aria-label="Open my skills"
+      aria-expanded="false"
+      aria-controls="skillPanel"
+      id="bagButton">
+      <img src="images/skills-handbag.png"
+        alt="Luxury brown and beige leather handbag with gold details">
+    </button>
 
-    <div class="skill reveal">
+    <p class="bag-hint" id="bagHint">✦ Tap the bag to reveal my skills ✦</p>
+  </div>
+
+  <div class="skill-panel" id="skillPanel">
+
+    <div class="skill">
       <img class="skill-logo" src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5">
       <span class="skill-category">Web Development</span>
       <h3>HTML5</h3>
       <p>Website structure and semantic markup.</p>
     </div>
 
-    <div class="skill reveal">
+    <div class="skill">
       <img class="skill-logo" src="https://cdn.simpleicons.org/css/663399" alt="CSS3">
       <span class="skill-category">Web Development</span>
       <h3>CSS3</h3>
       <p>Responsive layouts, styling and animations.</p>
     </div>
 
-    <div class="skill reveal">
+    <div class="skill">
       <img class="skill-logo" src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript">
       <span class="skill-category">Programming</span>
       <h3>JavaScript</h3>
       <p>Interactive features and website functionality.</p>
     </div>
 
-    <div class="skill reveal">
+    <div class="skill">
       <img class="skill-logo" src="https://cdn.simpleicons.org/supabase/3FCF8E" alt="Supabase">
       <span class="skill-category">Backend</span>
       <h3>Supabase</h3>
       <p>Database integration and backend features.</p>
     </div>
 
-    <div class="skill reveal">
+    <div class="skill">
       <img class="skill-logo" src="1795711556848.jpg" alt="Canva">
       <span class="skill-category">Creative Design</span>
       <h3>Canva</h3>
       <p>Social media graphics and promotional designs.</p>
     </div>
 
-    <div class="skill reveal">
+    <div class="skill">
       <img class="skill-logo" src="https://cdn.simpleicons.org/github/181717" alt="GitHub">
       <span class="skill-category">Development Tools</span>
       <h3>GitHub</h3>
       <p>Source code management and publishing.</p>
     </div>
 
-    <div class="skill reveal">
+    <div class="skill">
       <img class="skill-logo" src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook">
       <span class="skill-category">Social Media</span>
       <h3>Facebook</h3>
       <p>Social media content and promotions.</p>
     </div>
 
-    <div class="skill reveal">
+    <div class="skill">
       <img class="skill-logo" src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram">
       <span class="skill-category">Social Media</span>
       <h3>Instagram</h3>
       <p>Visual content and audience engagement.</p>
     </div>
 
-    <div class="skill reveal">
+    <div class="skill">
       <img class="skill-logo" src="1795711559135.jpg" alt="CapCut">
       <span class="skill-category">Video Editing</span>
       <h3>CapCut</h3>
@@ -869,6 +1007,7 @@ footer span {color:var(--gold)}
 
   </div>
 </section>
+
 
 <section class="projects" id="projects">
   <div class="heading reveal">
@@ -1036,6 +1175,7 @@ footer span {color:var(--gold)}
   <p>© 2026 <span>Jessa Dañeliz</span>. Crafted with creativity and care.</p>
 </footer>
 
+
 <script>
 function toggleMenu() {
   document.getElementById("navLinks").classList.toggle("active");
@@ -1057,6 +1197,26 @@ const observer = new IntersectionObserver(entries => {
 document.querySelectorAll(".reveal").forEach(element => {
   observer.observe(element);
 });
+
+function toggleSkills() {
+  const panel = document.getElementById("skillPanel");
+  const button = document.getElementById("bagButton");
+  const hint = document.getElementById("bagHint");
+
+  const isOpen = panel.classList.toggle("open");
+
+  button.setAttribute("aria-expanded", isOpen);
+
+  hint.textContent = isOpen
+    ? "✦ Tap the bag again to close ✦"
+    : "✦ Tap the bag to reveal my skills ✦";
+
+  if (isOpen) {
+    panel.querySelectorAll(".skill").forEach((skill, index) => {
+      skill.style.animationDelay = (index * 0.08) + "s";
+    });
+  }
+}
 </script>
 
 </body>
